@@ -53,15 +53,25 @@ export default function PdfUploader({ onFileSelect }: PdfUploaderProps) {
 
   return (
     <div
-      className={`border-2 border-dashed rounded-lg p-8 text-center transition-colors cursor-pointer ${
+      className={`relative border-2 border-dashed rounded-xl p-6 text-center transition-all duration-200 cursor-pointer ${
         isDragging
-          ? 'border-blue-500 bg-blue-50'
-          : 'border-gray-300 hover:border-gray-400'
+          ? 'border-indigo-500 bg-indigo-50 ring-4 ring-indigo-100'
+          : fileName
+          ? 'border-emerald-300 bg-emerald-50/50 hover:border-emerald-400'
+          : 'border-gray-300 bg-gray-50/50 hover:border-indigo-400 hover:bg-indigo-50/30'
       }`}
       onDragOver={handleDragOver}
       onDragLeave={handleDragLeave}
       onDrop={handleDrop}
       onClick={() => document.getElementById('pdf-input')?.click()}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          document.getElementById('pdf-input')?.click();
+        }
+      }}
+      aria-label="PDFファイルを選択"
     >
       <input
         id="pdf-input"
@@ -71,33 +81,51 @@ export default function PdfUploader({ onFileSelect }: PdfUploaderProps) {
         onChange={handleFileInput}
       />
       {fileName ? (
-        <div>
-          <p className="text-lg font-medium text-gray-700">{fileName}</p>
-          <p className="text-sm text-gray-500 mt-1">
-            クリックまたはドラッグ&ドロップで別のファイルを選択
-          </p>
+        <div className="flex items-center justify-center gap-3">
+          <div className="w-10 h-10 rounded-lg bg-emerald-100 flex items-center justify-center">
+            <svg className="w-5 h-5 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+          </div>
+          <div className="text-left">
+            <p className="text-sm font-semibold text-gray-800 truncate max-w-xs">{fileName}</p>
+            <p className="text-xs text-gray-500">
+              クリックで別のファイルを選択
+            </p>
+          </div>
+          <div className="ml-2 w-6 h-6 rounded-full bg-emerald-500 flex items-center justify-center">
+            <svg className="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+            </svg>
+          </div>
         </div>
       ) : (
-        <div>
-          <svg
-            className="mx-auto h-12 w-12 text-gray-400"
-            stroke="currentColor"
-            fill="none"
-            viewBox="0 0 48 48"
-          >
-            <path
-              d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02"
-              strokeWidth={2}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-          <p className="mt-4 text-lg font-medium text-gray-700">
-            PDFをドラッグ&ドロップ
-          </p>
-          <p className="mt-1 text-sm text-gray-500">
-            または クリックしてファイルを選択
-          </p>
+        <div className="flex flex-col items-center gap-3">
+          <div className={`w-12 h-12 rounded-xl flex items-center justify-center transition-colors ${
+            isDragging ? 'bg-indigo-100' : 'bg-gray-100'
+          }`}>
+            <svg
+              className={`w-6 h-6 transition-colors ${isDragging ? 'text-indigo-600' : 'text-gray-400'}`}
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={1.5}
+                d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"
+              />
+            </svg>
+          </div>
+          <div>
+            <p className={`text-sm font-medium transition-colors ${isDragging ? 'text-indigo-700' : 'text-gray-700'}`}>
+              PDFをドラッグ&ドロップ
+            </p>
+            <p className="mt-0.5 text-xs text-gray-500">
+              または <span className="text-indigo-600 font-medium">クリックして選択</span>
+            </p>
+          </div>
         </div>
       )}
     </div>

@@ -68,13 +68,10 @@ export default function RegionSelector({
   } : null;
 
   return (
-    <div className="space-y-2">
-      <p className="text-sm text-gray-600">
-        ページ番号が表示されている領域をドラッグで選択してください
-      </p>
+    <div className="space-y-3">
       <div
         ref={containerRef}
-        className="relative border-2 border-gray-300 cursor-crosshair select-none"
+        className="relative rounded-lg overflow-hidden ring-1 ring-gray-200 cursor-crosshair select-none w-fit shadow-sm hover:ring-indigo-300 transition-all"
         onMouseDown={handleMouseDown}
         onMouseMove={handleMouseMove}
         onMouseUp={handleMouseUp}
@@ -82,15 +79,15 @@ export default function RegionSelector({
       >
         <img
           src={imageUrl}
-          alt="1ページ目"
-          className="w-full h-auto pointer-events-none"
+          alt="ページ"
+          className="pointer-events-none"
           draggable={false}
         />
 
         {/* 選択中の領域 */}
         {isSelecting && selectionStyle && (
           <div
-            className="absolute border-2 border-blue-500 bg-blue-500/20"
+            className="absolute border-2 border-indigo-500 bg-indigo-500/20 backdrop-blur-[1px]"
             style={selectionStyle}
           />
         )}
@@ -98,21 +95,39 @@ export default function RegionSelector({
         {/* 確定した領域 */}
         {currentRegion && !isSelecting && (
           <div
-            className="absolute border-2 border-red-500 bg-red-500/20"
+            className="absolute border-2 border-emerald-500 bg-emerald-500/20"
             style={{
               left: `${currentRegion.x}%`,
               top: `${currentRegion.y}%`,
               width: `${currentRegion.width}%`,
               height: `${currentRegion.height}%`,
             }}
-          />
+          >
+            <div className="absolute -top-6 left-0 px-2 py-0.5 bg-emerald-500 text-white text-xs rounded-t font-medium">
+              選択済み
+            </div>
+          </div>
+        )}
+
+        {/* ガイドオーバーレイ */}
+        {!currentRegion && !isSelecting && (
+          <div className="absolute inset-0 flex items-center justify-center bg-black/5">
+            <div className="px-3 py-1.5 bg-white/90 rounded-lg shadow-sm text-xs text-gray-600 font-medium">
+              ドラッグして領域を選択
+            </div>
+          </div>
         )}
       </div>
 
       {currentRegion && (
-        <div className="text-xs text-gray-500">
-          選択領域: X={currentRegion.x.toFixed(1)}%, Y={currentRegion.y.toFixed(1)}%,
-          W={currentRegion.width.toFixed(1)}%, H={currentRegion.height.toFixed(1)}%
+        <div className="flex items-center gap-2 text-xs text-gray-500 bg-gray-50 px-3 py-2 rounded-lg">
+          <svg className="w-4 h-4 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span>
+            位置: ({currentRegion.x.toFixed(1)}%, {currentRegion.y.toFixed(1)}%) |
+            サイズ: {currentRegion.width.toFixed(1)}% × {currentRegion.height.toFixed(1)}%
+          </span>
         </div>
       )}
     </div>
